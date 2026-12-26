@@ -1,16 +1,19 @@
-import * as Device from "expo-device";
-import { Platform, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import Ionicons from '@expo/vector-icons/Ionicons';
+import * as Device from 'expo-device';
+import { router } from 'expo-router';
+import { Platform, Pressable, StyleSheet, Text } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from "@/components/animated-icon";
-import { HintRow } from "@/components/hint-row";
-import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { WebBadge } from "@/components/web-badge";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import { AnimatedIcon } from '@/components/animated-icon';
+import { HintRow } from '@/components/hint-row';
+import { ThemedText } from '@/components/themed-text';
+import { ThemedView } from '@/components/themed-view';
+import { WebBadge } from '@/components/web-badge';
+import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { OffMapColors, OffMapRadius } from '@/theme/theme';
 
 function getDevMenuHint() {
-  if (Platform.OS === "web") {
+  if (Platform.OS === 'web') {
     return <ThemedText type="small">use browser devtools</ThemedText>;
   }
   if (Device.isDevice) {
@@ -20,7 +23,7 @@ function getDevMenuHint() {
       </ThemedText>
     );
   }
-  const shortcut = Platform.OS === "android" ? "cmd+m (or ctrl+m)" : "cmd+d";
+  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
   return (
     <ThemedText type="small">
       press <ThemedText type="code">{shortcut}</ThemedText>
@@ -35,8 +38,25 @@ export default function HomeScreen() {
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp; Vi's App
+            Welcome to&nbsp;Vi&apos;s App
           </ThemedText>
+
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/login')}
+            style={({ pressed }) => [
+              styles.demoLoginButton,
+              pressed && styles.demoLoginButtonPressed,
+            ]}>
+            <Ionicons
+              name="compass-outline"
+              size={20}
+              color={OffMapColors.surfaceWhite}
+            />
+            <Text style={styles.demoLoginButtonText}>
+              Mở màn hình Đăng nhập (Demo OffMap North)
+            </Text>
+          </Pressable>
         </ThemedView>
 
         <ThemedText type="code" style={styles.code}>
@@ -55,7 +75,7 @@ export default function HomeScreen() {
           />
         </ThemedView>
 
-        {Platform.OS === "web" && <WebBadge />}
+        {Platform.OS === 'web' && <WebBadge />}
       </SafeAreaView>
     </ThemedView>
   );
@@ -64,33 +84,58 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    flexDirection: "row",
+    justifyContent: 'center',
+    flexDirection: 'row',
   },
   safeArea: {
     flex: 1,
     paddingHorizontal: Spacing.four,
-    alignItems: "center",
+    alignItems: 'center',
     gap: Spacing.three,
     paddingBottom: BottomTabInset + Spacing.three,
     maxWidth: MaxContentWidth,
   },
   heroSection: {
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     flex: 1,
     paddingHorizontal: Spacing.four,
     gap: Spacing.four,
   },
   title: {
-    textAlign: "center",
+    textAlign: 'center',
+  },
+  demoLoginButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: OffMapColors.ctaOrange,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    borderRadius: OffMapRadius.md,
+    shadowColor: OffMapColors.primaryNavy,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.16,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  demoLoginButtonPressed: {
+    backgroundColor: OffMapColors.ctaOrangePressed,
+  },
+  demoLoginButtonText: {
+    color: OffMapColors.surfaceWhite,
+    fontSize: 14.5,
+    fontWeight: '700',
+    textAlign: 'center',
+    flexShrink: 1,
   },
   code: {
-    textTransform: "uppercase",
+    textTransform: 'uppercase',
   },
   stepContainer: {
     gap: Spacing.three,
-    alignSelf: "stretch",
+    alignSelf: 'stretch',
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
     borderRadius: Spacing.four,

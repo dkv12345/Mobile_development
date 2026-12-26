@@ -1,56 +1,71 @@
-# Welcome to your Expo app 👋
+# OffMap North 🧭
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng di động khám phá lộ trình vùng cao bản địa (**Hà Giang · Sa Pa**) kèm bản đồ và tour tuyển chọn cùng người địa phương — phát triển bằng **Expo SDK 58**, **React Native 0.88**, **Expo Router** và **TypeScript**.
 
-## Get started
+---
 
-1. Install dependencies
+## 📖 Tài liệu cài đặt môi trường cho cả nhóm (Windows & macOS)
 
+Nếu bạn mới clone dự án về máy lần đầu, vui lòng làm theo hướng dẫn chi tiết từng bước tại:
+
+👉 **[Hướng dẫn cài đặt môi trường phát triển (`docs/SETUP_GUIDE.md`)](./docs/SETUP_GUIDE.md)**
+*(Bao gồm cấu hình Node 22 LTS, Android Studio SDK & AVD cho Windows 10/11 và macOS Apple Silicon/Intel, biến môi trường `ANDROID_HOME` / `ADB`, bảng xử lý lỗi và quy trình Git làm việc nhóm).*
+
+---
+
+## 🚀 Chạy nhanh dự án
+
+1. **Cài đặt thư viện**:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. **Bật máy ảo Android** (kiểm tra `adb devices` hiện `emulator-5554   device`), sau đó khởi động Expo Dev Server:
    ```bash
    npx expo start
    ```
+   Nhấn phím **`a`** trong Terminal để mở ứng dụng trên máy ảo Android (hoặc **`w`** để xem nhanh trên trình duyệt Web).
 
-In the output, you'll find options to open the app in a
+3. **Kiểm tra kiểu dữ liệu TypeScript**:
+   ```bash
+   npx tsc --noEmit
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+> ⚠️ **Lưu ý:** Không chạy `npm run reset-project` để tránh xóa hoặc ghi đè cấu trúc màn hình hiện có trong `src/app/`.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## ✨ Trải nghiệm màn hình Đăng nhập Demo (Phong cách Seek Sophie)
 
-When you're ready, run:
+Dự án đã dựng sẵn bộ theme màu ấm editorial (`src/theme/theme.ts`) và màn hình **Đăng nhập / Đăng ký Demo** (`src/app/login.tsx`):
 
-```bash
-npm run reset-project
+1. Sau khi ứng dụng mở lên ở tab **Home** (`src/app/index.tsx`), nhấn vào nút màu cam nổi bật:
+   > **"Mở màn hình Đăng nhập (Demo OffMap North)"**
+2. Tại màn hình `/login`, bạn có thể thử:
+   - Chuyển đổi mượt giữa 2 chế độ **Đăng nhập** và **Đăng ký** (ô *Họ tên* tự động xuất hiện ở chế độ Đăng ký).
+   - Nhấn biểu tượng con mắt ở ô **Mật khẩu** để ẩn/hiện mật khẩu và quan sát hiệu ứng đổi viền khi focus ô nhập.
+   - Bấm nút CTA chính (**"Bắt đầu khám phá"** / **"Tạo tài khoản miễn phí"**) để kiểm tra validate form không giật layout và hộp thoại chào mừng demo.
+   - Bấm nút phụ **"Xem lịch trình miễn phí trước"** để quay thẳng về màn hình chính `/`.
+
+---
+
+## 📁 Cấu trúc thư mục chính
+
+```text
+├── docs/
+│   └── SETUP_GUIDE.md      # Hướng dẫn cài đặt chuẩn hóa cho Windows & macOS
+├── src/
+│   ├── app/                # Màn hình & điều hướng Expo Router
+│   │   ├── _layout.tsx     # Cấu hình Tabs & ẩn header/tab bar cho màn login
+│   │   ├── index.tsx       # Tab Home + nút mở nhanh màn hình Login Demo
+│   │   ├── explore.tsx     # Tab Explore mẫu của Expo
+│   │   └── login.tsx       # Màn hình Đăng nhập / Đăng ký Demo OffMap North
+│   ├── components/         # Các UI component dùng chung
+│   ├── constants/          # Hằng số giao diện cơ sở
+│   ├── hooks/              # Custom React hooks
+│   └── theme/
+│       └── theme.ts        # Bảng màu warm editorial phong cách Seek Sophie
+├── .nvmrc                  # Phiên bản Node.js LTS chuẩn (22.22.3)
+├── app.json                # Cấu hình ứng dụng OffMap North (Expo SDK 58)
+└── tsconfig.json           # Cấu hình TypeScript strict + path alias @/*
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
