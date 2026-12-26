@@ -1,6 +1,6 @@
-# Hướng Dẫn Cài Đặt Môi Trường Phát Triển — OffMap North
+# Hướng Dẫn Cài Đặt Môi Trường Phát Triển — Travel App
 
-Tài liệu này giúp tất cả thành viên trong nhóm (sử dụng **Windows 10/11**, **macOS Apple Silicon M-series**, hoặc **macOS Intel**) thiết lập môi trường phát triển đồng nhất cho ứng dụng di động **OffMap North** (React Native + Expo SDK 58 + TypeScript).
+Tài liệu này giúp tất cả thành viên trong nhóm (sử dụng **Windows 10/11**, **macOS Apple Silicon M-series**, hoặc **macOS Intel**) thiết lập môi trường phát triển đồng nhất cho ứng dụng di động **Travel App** (React Native + Expo SDK 58 + TypeScript).
 
 ---
 
@@ -170,10 +170,10 @@ Expo CLI cần gọi được lệnh `adb` từ Terminal để tự động cài
    npx expo start
    ```
    - Khi bảng điều khiển Metro hiện ra trong Terminal, nhấn phím **`a`** (**open Android**).
-   - Expo CLI sẽ tự động cài/mở **Expo Go** trên máy ảo và tải ứng dụng **OffMap North**.
+   - Expo CLI sẽ tự động cài/mở **Expo Go** trên máy ảo và tải ứng dụng **Travel App**.
 
 5. **Kiểm tra màn hình Demo & Fast Refresh**:
-   - Tại màn hình Home, nhấn nút cam **"Mở màn hình Đăng nhập (Demo OffMap North)"** để trải nghiệm giao diện Đăng nhập / Đăng ký phong cách Seek Sophie (`src/app/login.tsx`).
+   - Tại màn hình Home, nhấn nút cam **"Mở màn hình Đăng nhập (Demo Travel App)"** để trải nghiệm giao diện Đăng nhập / Đăng ký phong cách Seek Sophie (`src/app/login.tsx`).
    - Thử chuyển qua lại giữa tab **Đăng nhập** / **Đăng ký**, bấm icon mắt ẩn/hiện mật khẩu, thử báo lỗi validate và thử đăng nhập hợp lệ.
    - Mở `src/app/index.tsx` hoặc `src/app/login.tsx`, sửa nhẹ một dòng chữ và nhấn `Ctrl + S` / `Cmd + S`: giao diện trên máy ảo phải cập nhật tức thì (Fast Refresh) mà không mất state.
 
@@ -252,4 +252,4 @@ Mỗi thành viên tự kiểm tra đủ các mục dưới đây trước khi b
 - [x] Đã cấu hình biến môi trường `ANDROID_HOME` và `adb devices` nhận diện `emulator-5554   device`.
 - [x] Đã chạy `npm install` thành công và `npx tsc --noEmit` báo **0 lỗi**.
 - [x] Chạy `npx expo start`, bấm `a` mở ứng dụng trên máy ảo Android mượt mà, Fast Refresh hoạt động tức thì.
-- [x] Mở thử thành công màn hình **Đăng nhập / Đăng ký Demo OffMap North** (`/login`) từ trang chủ.
+- [x] Mở thử thành công màn hình **Đăng nhập / Đăng ký Demo Travel App** (`/login`) từ trang chủ.

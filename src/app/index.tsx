@@ -10,7 +10,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { OffMapColors, OffMapRadius } from '@/theme/theme';
+import { TravelColors, TravelRadius } from '@/theme/theme';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -51,10 +51,10 @@ export default function HomeScreen() {
             <Ionicons
               name="compass-outline"
               size={20}
-              color={OffMapColors.surfaceWhite}
+              color={TravelColors.surfaceWhite}
             />
             <Text style={styles.demoLoginButtonText}>
-              Mở màn hình Đăng nhập (Demo OffMap North)
+              Mở màn hình Đăng nhập (Demo Travel App)
             </Text>
           </Pressable>
         </ThemedView>
@@ -110,21 +110,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: OffMapColors.ctaOrange,
+    backgroundColor: TravelColors.ctaOrange,
     paddingVertical: 14,
     paddingHorizontal: 18,
-    borderRadius: OffMapRadius.md,
-    shadowColor: OffMapColors.primaryNavy,
+    borderRadius: TravelRadius.md,
+    shadowColor: TravelColors.primaryNavy,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.16,
     shadowRadius: 8,
     elevation: 3,
   },
   demoLoginButtonPressed: {
-    backgroundColor: OffMapColors.ctaOrangePressed,
+    backgroundColor: TravelColors.ctaOrangePressed,
   },
   demoLoginButtonText: {
-    color: OffMapColors.surfaceWhite,
+    color: TravelColors.surfaceWhite,
     fontSize: 14.5,
     fontWeight: '700',
     textAlign: 'center',

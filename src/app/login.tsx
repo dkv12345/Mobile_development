@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { OffMapColors, OffMapFonts, OffMapRadius, OffMapSpacing } from '@/theme/theme';
+import { TravelColors, TravelFonts, TravelRadius, TravelSpacing } from '@/theme/theme';
 
 type AuthMode = 'login' | 'register';
 type FocusField = 'fullName' | 'email' | 'password' | null;
@@ -64,7 +64,7 @@ export default function LoginScreen() {
     setErrorMessage('');
 
     const greetingTitle = isRegister
-      ? 'Chào mừng đến với OffMap North!'
+      ? 'Chào mừng đến với Travel App!'
       : 'Đăng nhập Demo thành công!';
     const greetingBody = isRegister
       ? `Xin chào ${trimmedName}, tài khoản demo (${trimmedEmail}) đã sẵn sàng để lưu lộ trình Hà Giang & Sa Pa.`
@@ -105,17 +105,17 @@ export default function LoginScreen() {
                       <Ionicons
                         name="compass"
                         size={20}
-                        color={OffMapColors.accentCitron}
+                        color={TravelColors.accentCitron}
                       />
                     </View>
-                    <Text style={styles.brandName}>OffMap North</Text>
+                    <Text style={styles.brandName}>Travel App</Text>
                   </View>
 
                   <View style={styles.regionPill}>
                     <Ionicons
                       name="trail-sign-outline"
                       size={13}
-                      color={OffMapColors.primaryNavy}
+                      color={TravelColors.primaryNavy}
                     />
                     <Text style={styles.regionPillText}>Hà Giang · Sa Pa</Text>
                   </View>
@@ -186,8 +186,8 @@ export default function LoginScreen() {
                         size={18}
                         color={
                           focusedField === 'fullName'
-                            ? OffMapColors.primaryNavy
-                            : OffMapColors.mutedOlive
+                            ? TravelColors.primaryNavy
+                            : TravelColors.mutedOlive
                         }
                         style={styles.leadingIcon}
                       />
@@ -202,7 +202,7 @@ export default function LoginScreen() {
                           setFocusedField((prev) => (prev === 'fullName' ? null : prev))
                         }
                         placeholder="Ví dụ: Nguyễn Minh Anh"
-                        placeholderTextColor={OffMapColors.placeholder}
+                        placeholderTextColor={TravelColors.placeholder}
                         autoCapitalize="words"
                         returnKeyType="next"
                         style={styles.textInput}
@@ -223,8 +223,8 @@ export default function LoginScreen() {
                       size={18}
                       color={
                         focusedField === 'email'
-                          ? OffMapColors.primaryNavy
-                          : OffMapColors.mutedOlive
+                          ? TravelColors.primaryNavy
+                          : TravelColors.mutedOlive
                       }
                       style={styles.leadingIcon}
                     />
@@ -238,8 +238,8 @@ export default function LoginScreen() {
                       onBlur={() =>
                         setFocusedField((prev) => (prev === 'email' ? null : prev))
                       }
-                      placeholder="ban@offmapnorth.vn"
-                      placeholderTextColor={OffMapColors.placeholder}
+                      placeholder="ban@travelapp.vn"
+                      placeholderTextColor={TravelColors.placeholder}
                       keyboardType="email-address"
                       autoCapitalize="none"
                       autoCorrect={false}
@@ -261,8 +261,8 @@ export default function LoginScreen() {
                       size={18}
                       color={
                         focusedField === 'password'
-                          ? OffMapColors.primaryNavy
-                          : OffMapColors.mutedOlive
+                          ? TravelColors.primaryNavy
+                          : TravelColors.mutedOlive
                       }
                       style={styles.leadingIcon}
                     />
@@ -277,7 +277,7 @@ export default function LoginScreen() {
                         setFocusedField((prev) => (prev === 'password' ? null : prev))
                       }
                       placeholder="Tối thiểu 6 ký tự"
-                      placeholderTextColor={OffMapColors.placeholder}
+                      placeholderTextColor={TravelColors.placeholder}
                       secureTextEntry={!showPassword}
                       autoCapitalize="none"
                       autoCorrect={false}
@@ -296,7 +296,7 @@ export default function LoginScreen() {
                       <Ionicons
                         name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                         size={20}
-                        color={OffMapColors.primaryNavy}
+                        color={TravelColors.primaryNavy}
                       />
                     </Pressable>
                   </View>
@@ -310,7 +310,7 @@ export default function LoginScreen() {
                     <Ionicons
                       name="alert-circle"
                       size={16}
-                      color={OffMapColors.danger}
+                      color={TravelColors.danger}
                     />
                     <Text style={styles.errorText}>{errorMessage}</Text>
                   </View>
@@ -331,7 +331,7 @@ export default function LoginScreen() {
                 <Ionicons
                   name="arrow-forward"
                   size={18}
-                  color={OffMapColors.surfaceWhite}
+                  color={TravelColors.surfaceWhite}
                 />
               </Pressable>
 
@@ -353,7 +353,7 @@ export default function LoginScreen() {
                 <Ionicons
                   name="map-outline"
                   size={18}
-                  color={OffMapColors.primaryNavy}
+                  color={TravelColors.primaryNavy}
                 />
                 <Text style={styles.secondaryButtonText}>
                   Xem lịch trình miễn phí trước
@@ -370,19 +370,19 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: OffMapColors.bgCream,
+    backgroundColor: TravelColors.bgCream,
   },
   keyboardView: {
     flex: 1,
   },
   scrollContent: {
     flexGrow: 1,
-    backgroundColor: OffMapColors.bgCream,
+    backgroundColor: TravelColors.bgCream,
   },
   heroBanner: {
-    backgroundColor: OffMapColors.accentCitron,
-    borderBottomLeftRadius: OffMapRadius.heroBottom,
-    borderBottomRightRadius: OffMapRadius.heroBottom,
+    backgroundColor: TravelColors.accentCitron,
+    borderBottomLeftRadius: TravelRadius.heroBottom,
+    borderBottomRightRadius: TravelRadius.heroBottom,
     paddingBottom: 38,
   },
   heroSafeArea: {
@@ -392,8 +392,8 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 480,
     alignSelf: 'center',
-    paddingHorizontal: OffMapSpacing.lg,
-    paddingTop: OffMapSpacing.md,
+    paddingHorizontal: TravelSpacing.lg,
+    paddingTop: TravelSpacing.md,
     gap: 12,
   },
   topRow: {
@@ -413,60 +413,60 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 12,
-    backgroundColor: OffMapColors.primaryNavy,
+    backgroundColor: TravelColors.primaryNavy,
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandName: {
     fontSize: 18,
     fontWeight: '800',
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
     letterSpacing: -0.3,
   },
   regionPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: OffMapColors.pillOverlay,
+    backgroundColor: TravelColors.pillOverlay,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: OffMapRadius.pill,
+    borderRadius: TravelRadius.pill,
   },
   regionPillText: {
     fontSize: 12,
     fontWeight: '700',
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
     letterSpacing: 0.2,
   },
   heroTitle: {
-    fontFamily: OffMapFonts.editorialTitle,
+    fontFamily: TravelFonts.editorialTitle,
     fontSize: 28,
     lineHeight: 35,
     fontWeight: '700',
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
     letterSpacing: -0.4,
   },
   heroSubtitle: {
     fontSize: 14.5,
     lineHeight: 21,
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
     opacity: 0.86,
   },
   formSafeWrapper: {
-    paddingHorizontal: OffMapSpacing.md,
-    paddingBottom: OffMapSpacing.xl,
+    paddingHorizontal: TravelSpacing.md,
+    paddingBottom: TravelSpacing.xl,
   },
   card: {
     width: '100%',
     maxWidth: 460,
     alignSelf: 'center',
     marginTop: -22,
-    backgroundColor: OffMapColors.surfaceWhite,
-    borderRadius: OffMapRadius.xl,
-    padding: OffMapSpacing.lg,
+    backgroundColor: TravelColors.surfaceWhite,
+    borderRadius: TravelRadius.xl,
+    padding: TravelSpacing.lg,
     borderWidth: 1,
-    borderColor: OffMapColors.borderSand,
-    shadowColor: OffMapColors.primaryNavy,
+    borderColor: TravelColors.borderSand,
+    shadowColor: TravelColors.primaryNavy,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.08,
     shadowRadius: 20,
@@ -474,21 +474,21 @@ const styles = StyleSheet.create({
   },
   segmentContainer: {
     flexDirection: 'row',
-    backgroundColor: OffMapColors.segmentTrack,
-    borderRadius: OffMapRadius.md,
+    backgroundColor: TravelColors.segmentTrack,
+    borderRadius: TravelRadius.md,
     padding: 4,
     marginBottom: 18,
   },
   segmentButton: {
     flex: 1,
     paddingVertical: 10,
-    borderRadius: OffMapRadius.sm,
+    borderRadius: TravelRadius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
   segmentButtonActive: {
-    backgroundColor: OffMapColors.surfaceWhite,
-    shadowColor: OffMapColors.primaryNavy,
+    backgroundColor: TravelColors.surfaceWhite,
+    shadowColor: TravelColors.primaryNavy,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 4,
@@ -497,10 +497,10 @@ const styles = StyleSheet.create({
   segmentText: {
     fontSize: 14,
     fontWeight: '600',
-    color: OffMapColors.mutedOlive,
+    color: TravelColors.mutedOlive,
   },
   segmentTextActive: {
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
     fontWeight: '700',
   },
   fieldsGroup: {
@@ -512,23 +512,23 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: '700',
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
     marginLeft: 2,
   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 50,
-    borderRadius: OffMapRadius.md,
+    borderRadius: TravelRadius.md,
     borderWidth: 1.5,
-    borderColor: OffMapColors.borderSand,
-    backgroundColor: OffMapColors.inputSurface,
+    borderColor: TravelColors.borderSand,
+    backgroundColor: TravelColors.inputSurface,
     paddingLeft: 14,
     paddingRight: 8,
   },
   inputRowFocused: {
-    borderColor: OffMapColors.primaryNavy,
-    backgroundColor: OffMapColors.surfaceWhite,
+    borderColor: TravelColors.primaryNavy,
+    backgroundColor: TravelColors.surfaceWhite,
   },
   leadingIcon: {
     marginRight: 10,
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
   textInput: {
     flex: 1,
     fontSize: 15,
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
     paddingVertical: 12,
     paddingRight: 8,
   },
@@ -558,17 +558,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: OffMapColors.dangerBg,
+    backgroundColor: TravelColors.dangerBg,
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderRadius: OffMapRadius.sm,
+    borderRadius: TravelRadius.sm,
   },
   errorText: {
     flex: 1,
     fontSize: 12.5,
     lineHeight: 17,
     fontWeight: '600',
-    color: OffMapColors.danger,
+    color: TravelColors.danger,
   },
   primaryButton: {
     flexDirection: 'row',
@@ -576,17 +576,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     minHeight: 52,
-    borderRadius: OffMapRadius.md,
-    backgroundColor: OffMapColors.ctaOrange,
+    borderRadius: TravelRadius.md,
+    backgroundColor: TravelColors.ctaOrange,
     paddingHorizontal: 18,
   },
   primaryButtonPressed: {
-    backgroundColor: OffMapColors.ctaOrangePressed,
+    backgroundColor: TravelColors.ctaOrangePressed,
   },
   primaryButtonText: {
     fontSize: 15.5,
     fontWeight: '700',
-    color: OffMapColors.surfaceWhite,
+    color: TravelColors.surfaceWhite,
     letterSpacing: 0.2,
   },
   dividerRow: {
@@ -598,12 +598,12 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: OffMapColors.borderSand,
+    backgroundColor: TravelColors.borderSand,
   },
   dividerText: {
     fontSize: 13,
     fontWeight: '500',
-    color: OffMapColors.mutedOlive,
+    color: TravelColors.mutedOlive,
   },
   secondaryButton: {
     flexDirection: 'row',
@@ -611,18 +611,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     minHeight: 50,
-    borderRadius: OffMapRadius.md,
+    borderRadius: TravelRadius.md,
     borderWidth: 1.5,
-    borderColor: OffMapColors.primaryNavy,
-    backgroundColor: OffMapColors.surfaceWhite,
+    borderColor: TravelColors.primaryNavy,
+    backgroundColor: TravelColors.surfaceWhite,
     paddingHorizontal: 16,
   },
   secondaryButtonPressed: {
-    backgroundColor: OffMapColors.bgCream,
+    backgroundColor: TravelColors.bgCream,
   },
   secondaryButtonText: {
     fontSize: 14.5,
     fontWeight: '700',
-    color: OffMapColors.primaryNavy,
+    color: TravelColors.primaryNavy,
   },
 });

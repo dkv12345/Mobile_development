@@ -1,9 +1,9 @@
 import { Platform } from 'react-native';
 
 /**
- * OffMap North — Warm Editorial Theme (inspired by Seek Sophie)
+ * Travel App — Warm Editorial Theme (inspired by Seek Sophie)
  */
-export const OffMapColors = {
+export const TravelColors = {
   /** Nền Hero Banner nhấn (vàng chanh cốm ấm) */
   accentCitron: '#E2E47A',
   /** Nền trang kem ấm */
@@ -31,7 +31,7 @@ export const OffMapColors = {
   dangerBg: '#FDF2F0',
 } as const;
 
-export const OffMapFonts = {
+export const TravelFonts = {
   editorialTitle: Platform.select({
     ios: 'Georgia',
     android: 'serif',
@@ -44,7 +44,7 @@ export const OffMapFonts = {
   }),
 } as const;
 
-export const OffMapRadius = {
+export const TravelRadius = {
   sm: 10,
   md: 14,
   lg: 20,
@@ -53,7 +53,7 @@ export const OffMapRadius = {
   pill: 999,
 } as const;
 
-export const OffMapSpacing = {
+export const TravelSpacing = {
   xs: 6,
   sm: 10,
   md: 16,
@@ -61,9 +61,9 @@ export const OffMapSpacing = {
   xl: 28,
 } as const;
 
-export const OffMapTheme = {
-  colors: OffMapColors,
-  fonts: OffMapFonts,
-  radius: OffMapRadius,
-  spacing: OffMapSpacing,
+export const TravelTheme = {
+  colors: TravelColors,
+  fonts: TravelFonts,
+  radius: TravelRadius,
+  spacing: TravelSpacing,
 } as const;

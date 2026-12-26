@@ -1,4 +1,4 @@
-# OffMap North 🧭
+# Travel App 🧭
 
 Ứng dụng di động khám phá lộ trình vùng cao bản địa (**Hà Giang · Sa Pa**) kèm bản đồ và tour tuyển chọn cùng người địa phương — phát triển bằng **Expo SDK 58**, **React Native 0.88**, **Expo Router** và **TypeScript**.
 
@@ -40,7 +40,7 @@ Nếu bạn mới clone dự án về máy lần đầu, vui lòng làm theo hư
 Dự án đã dựng sẵn bộ theme màu ấm editorial (`src/theme/theme.ts`) và màn hình **Đăng nhập / Đăng ký Demo** (`src/app/login.tsx`):
 
 1. Sau khi ứng dụng mở lên ở tab **Home** (`src/app/index.tsx`), nhấn vào nút màu cam nổi bật:
-   > **"Mở màn hình Đăng nhập (Demo OffMap North)"**
+   > **"Mở màn hình Đăng nhập (Demo Travel App)"**
 2. Tại màn hình `/login`, bạn có thể thử:
    - Chuyển đổi mượt giữa 2 chế độ **Đăng nhập** và **Đăng ký** (ô *Họ tên* tự động xuất hiện ở chế độ Đăng ký).
    - Nhấn biểu tượng con mắt ở ô **Mật khẩu** để ẩn/hiện mật khẩu và quan sát hiệu ứng đổi viền khi focus ô nhập.
@@ -59,13 +59,13 @@ Dự án đã dựng sẵn bộ theme màu ấm editorial (`src/theme/theme.ts`)
 │   │   ├── _layout.tsx     # Cấu hình Tabs & ẩn header/tab bar cho màn login
 │   │   ├── index.tsx       # Tab Home + nút mở nhanh màn hình Login Demo
 │   │   ├── explore.tsx     # Tab Explore mẫu của Expo
-│   │   └── login.tsx       # Màn hình Đăng nhập / Đăng ký Demo OffMap North
+│   │   └── login.tsx       # Màn hình Đăng nhập / Đăng ký Demo Travel App
 │   ├── components/         # Các UI component dùng chung
 │   ├── constants/          # Hằng số giao diện cơ sở
 │   ├── hooks/              # Custom React hooks
 │   └── theme/
 │       └── theme.ts        # Bảng màu warm editorial phong cách Seek Sophie
 ├── .nvmrc                  # Phiên bản Node.js LTS chuẩn (22.22.3)
-├── app.json                # Cấu hình ứng dụng OffMap North (Expo SDK 58)
+├── app.json                # Cấu hình ứng dụng Travel App (Expo SDK 58)
 └── tsconfig.json           # Cấu hình TypeScript strict + path alias @/*
 ```
